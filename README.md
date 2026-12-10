@@ -50,9 +50,9 @@ The run pauses and asks you only when it must (missing `.env`, a destructive ste
 - **Skills:** orchestrator, stack discovery, planning, API contracts (existing contracts stay frozen), backend security, safe migrations, database best practices (PostgreSQL, MySQL, MongoDB, Firestore), frontend design (Impeccable), UI/UX, unit and end-to-end testing, code review, bug-fix regression.
 - **Tools:** a factory CLI (state, gates, baseline-aware verification, local app runner, headless browser via agent-browser, design gate via Impeccable's detector).
 
-## Credits and licenses
+## License
 
-Third-party material keeps its own license; each vendored skill folder contains its `LICENSE` and a `SOURCE.md` listing origin, commit and changes:
+MIT, see [LICENSE](LICENSE). Third-party material keeps its own license; each vendored skill folder contains its `LICENSE` and a `SOURCE.md` listing origin, commit and changes:
 
 - PostgreSQL rules: [supabase/agent-skills](https://github.com/supabase/agent-skills) (MIT)
 - MySQL rules: [planetscale/database-skills](https://github.com/planetscale/database-skills) (MIT)
