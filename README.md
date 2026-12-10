@@ -17,7 +17,7 @@ Full documentation: [plugins/factory/README.md](plugins/factory/README.md).
 Requirements: Claude Code (any paid plan, v2.1.300 or later), Node.js, Git, Google Chrome. Recommended: the GitHub CLI (`gh`), logged in, for private repos, issues and PR creation.
 
 ```
-claude plugin marketplace add Arqamansari23/Software-factory-
+claude plugin marketplace add shafih-dev/Software-factory
 claude plugin install factory@harness
 ```
 

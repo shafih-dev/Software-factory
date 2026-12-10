@@ -91,7 +91,7 @@ Requirements: Claude Code 2.1.300+, Node.js (any current LTS), Git (on Windows, 
 From the harness folder (it contains the local marketplace):
 
 ```
-claude plugin marketplace add Arqamansari23/Software-factory-
+claude plugin marketplace add shafih-dev/Software-factory
 claude plugin install factory@harness
 ```
 

@@ -5,7 +5,7 @@
   "description": "Stack-independent multi-agent delivery pipeline for changes and bug fixes on existing client repositories: intake, discovery with baseline, planning with acceptance criteria, design, plan review, build, code review, QA, final verification and PR.",
   "author": {
     "name": "Arqam Ansari",
-    "url": "https://github.com/Arqamansari23"
+    "url": "https://github.com/shafih-dev"
   },
   "keywords": [
     "software-factory",
@@ -19,5 +19,5 @@
   "dependencies": [
     "impeccable"
   ],
-  "repository": "https://github.com/Arqamansari23/Software-factory-"
+  "repository": "https://github.com/shafih-dev/Software-factory"
 }
