@@ -1,0 +1,5 @@
+# local-only history of the first prototype (contains machine-specific paths)
+archive/
+node_modules/
+.factory/
+.impeccable/

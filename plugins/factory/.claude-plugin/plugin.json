@@ -1,0 +1,23 @@
+{
+  "name": "factory",
+  "displayName": "Software Factory",
+  "version": "2.1.0",
+  "description": "Stack-independent multi-agent delivery pipeline for changes and bug fixes on existing client repositories: intake, discovery with baseline, planning with acceptance criteria, design, plan review, build, code review, QA, final verification and PR.",
+  "author": {
+    "name": "Arqam Ansari",
+    "url": "https://github.com/Arqamansari23"
+  },
+  "keywords": [
+    "software-factory",
+    "pipeline",
+    "multi-agent",
+    "code-review",
+    "qa",
+    "freelance"
+  ],
+  "license": "UNLICENSED",
+  "dependencies": [
+    "impeccable"
+  ],
+  "repository": "https://github.com/Arqamansari23/Software-factory-"
+}

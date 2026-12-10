@@ -1,0 +1,31 @@
+{
+  "name": "harness",
+  "owner": {
+    "name": "Arqam Ansari",
+    "url": "https://github.com/Arqamansari23"
+  },
+  "description": "Software Factory for Claude Code: the factory plugin and its design dependency.",
+  "plugins": [
+    {
+      "name": "factory",
+      "source": "./plugins/factory",
+      "description": "Software factory: delivery pipeline for changes and bug fixes on existing repositories.",
+      "dependencies": [
+        "impeccable"
+      ]
+    },
+    {
+      "name": "impeccable",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/pbakaus/impeccable.git",
+        "path": "plugin",
+        "ref": "main",
+        "sha": "bdcf4f19e48b45810a6bb35629e4a38fb61783ec"
+      },
+      "description": "Impeccable by Paul Bakaus (Apache-2.0): design skill, 24 design commands and a deterministic UI anti-pattern detector. Pinned to v4.13.7; installed automatically as a dependency of factory.",
+      "homepage": "https://impeccable.style",
+      "license": "Apache-2.0"
+    }
+  ]
+}
