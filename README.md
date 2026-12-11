@@ -48,65 +48,98 @@ Install `gh` on Windows with `winget install --id GitHub.cli`, then run `gh auth
 
 The plugin is installed for your user account, so do this **once**; it then works in every project.
 
-### Step 1: get the `claude` command in a terminal
+Installing needs the `claude` command in a terminal. The VS Code extension contains Claude Code, but on Windows typing `claude` in CMD or PowerShell usually fails with:
 
-The VS Code extension contains Claude Code, but on Windows the `claude` command is usually **not** available in CMD or PowerShell (`'claude' is not recognized ...`). Pick one option.
+```
+'claude' is not recognized as an internal or external command
+```
 
-**Option A (recommended): install the Claude Code CLI**
+Choose **Option A** (install the Claude Code CLI, so `claude` works everywhere) or **Option B** (no install: call the `claude.exe` that ships inside the VS Code extension by its full path). Both give the same result.
 
-- Windows (PowerShell): `irm https://claude.ai/install.ps1 | iex`
-- macOS / Linux: `curl -fsSL https://claude.ai/install.sh | bash`
+### Option A: install the Claude Code CLI (recommended)
 
-Close and reopen the terminal; `claude --version` must work.
+1. Install the CLI:
+   - Windows (PowerShell): `irm https://claude.ai/install.ps1 | iex`
+   - macOS / Linux: `curl -fsSL https://claude.ai/install.sh | bash`
+2. Close and reopen the terminal; `claude --version` must print a version.
+3. Add the marketplace and install the plugin (any folder):
 
-**Option B: use the copy inside the VS Code extension (no install)**
+   ```
+   claude plugin marketplace add shafih-dev/Software-factory
+   claude plugin install factory@harness
+   ```
 
-Windows CMD (check the version number in `%USERPROFILE%\.vscode\extensions\`; use the newest `anthropic.claude-code-*` folder):
+   Expected output:
+
+   ```
+   ✔ Added marketplace: harness (declared in user settings)
+   ✔ Installed plugin: factory@harness (scope: user) (+ 1 dependency: impeccable)
+   ```
+
+4. Continue with [section 3, check the installation](#3-check-the-installation).
+
+### Option B: use the `claude.exe` inside the VS Code extension (Windows, no install)
+
+1. Find the extension version. Open `%USERPROFILE%\.vscode\extensions\` in File Explorer and look for the newest folder named `anthropic.claude-code-<version>-win32-x64` (for example `anthropic.claude-code-2.1.341-win32-x64`). In the commands below, replace `2.1.341` with your version.
+
+2. Open **CMD** (any folder) and add the marketplace:
+
+   ```
+   "%USERPROFILE%\.vscode\extensions\anthropic.claude-code-2.1.341-win32-x64\resources\native-binary\claude.exe" plugin marketplace add shafih-dev/Software-factory
+   ```
+
+   Expected output:
+
+   ```
+   SSH not configured, cloning via HTTPS: https://github.com/shafih-dev/Software-factory.git
+   Refreshing marketplace cache (timeout: 120s)…
+   Cloning repository (timeout: 120s): https://github.com/shafih-dev/Software-factory.git
+   Clone complete, validating marketplace…
+   ✔ Added marketplace: harness (declared in user settings)
+   ```
+
+3. Install the plugin:
+
+   ```
+   "%USERPROFILE%\.vscode\extensions\anthropic.claude-code-2.1.341-win32-x64\resources\native-binary\claude.exe" plugin install factory@harness
+   ```
+
+   Expected output:
+
+   ```
+   ✔ Installed plugin: factory@harness (scope: user) (+ 1 dependency: impeccable)
+   ```
+
+   `impeccable` (frontend design quality) is installed automatically together with the factory.
+
+4. Continue with [section 3, check the installation](#3-check-the-installation).
+
+**Shortcut for Option B:** to type plain `claude ...` instead of the long path, run this once in the CMD window (it lasts until the window is closed), then use the Option A commands:
 
 ```
 doskey claude="%USERPROFILE%\.vscode\extensions\anthropic.claude-code-2.1.341-win32-x64\resources\native-binary\claude.exe" $*
 ```
 
-This makes `claude` work in **this CMD window only**. On macOS/Linux the file is `~/.vscode/extensions/anthropic.claude-code-<version>-<platform>/resources/native-binary/claude`.
-
-### Step 2: add the marketplace and install the plugin
-
-In the same terminal (any folder):
-
-```
-claude plugin marketplace add shafih-dev/Software-factory
-claude plugin install factory@harness
-```
-
-Expected result:
-
-```
-✔ Added marketplace: harness
-✔ Installed plugin: factory@harness (scope: user) (+ 1 dependency: impeccable)
-```
-
-`impeccable` (frontend design quality) is installed automatically together with the factory.
-
-### Step 3: restart VS Code
-
-Close and reopen VS Code so the Claude panel loads the plugin.
+On macOS/Linux the bundled file is `~/.vscode/extensions/anthropic.claude-code-<version>-<platform>/resources/native-binary/claude`.
 
 ---
 
 ## 3. Check the installation
 
-Run the one-time check. It reports missing tools and downloads the browser tool and the design engine (about 30 seconds the first time).
+### Step 1: run the one-time check (`doctor`)
 
-Windows (PowerShell):
+It checks the tools, then downloads the browser tool and the design engine. This takes about 30 seconds the first time.
 
-```
-node (Get-ChildItem "$env:USERPROFILE\.claude\plugins\cache\harness\factory\*\scripts\factory.js" | Select-Object -Last 1).FullName doctor
-```
-
-Windows (CMD), replace `2.1.0` with the installed version if it differs:
+Windows (CMD). `2.1.0` is the plugin version; if yours differs, look in `%USERPROFILE%\.claude\plugins\cache\harness\factory\` for the folder name:
 
 ```
 node "%USERPROFILE%\.claude\plugins\cache\harness\factory\2.1.0\scripts\factory.js" doctor
+```
+
+Windows (PowerShell), finds the version automatically:
+
+```
+node (Get-ChildItem "$env:USERPROFILE\.claude\plugins\cache\harness\factory\*\scripts\factory.js" | Select-Object -Last 1).FullName doctor
 ```
 
 macOS / Linux:
@@ -115,15 +148,36 @@ macOS / Linux:
 node ~/.claude/plugins/cache/harness/factory/*/scripts/factory.js doctor
 ```
 
-A healthy result:
+A healthy result looks like this:
 
 ```
-"browser": "ready (agent-browser via private install 0.45.0, ...)",
-"design": "ready (impeccable plugin: impeccable-engine 0.1.41)",
-"advice": [ ... only optional items, e.g. install gh ... ]
+{
+  "tools": {
+    "git": true,
+    "gh": false,
+    "gh_authenticated": false,
+    "glab": false,
+    "docker": true,
+    "node": "v20.11.1"
+  },
+  "browser": "ready (agent-browser via private install 0.45.0, browser launch 4s)",
+  "design": "ready (impeccable plugin: impeccable-engine 0.1.41)",
+  "data_dir": "C:\\Users\\<you>\\.claude\\factory-data",
+  "advice": [
+    "Install the GitHub CLI (gh) for private repos, issue fetching and PR creation."
+  ]
+}
 ```
 
-In the VS Code Claude panel, type `/` and you should see `factory:run` in the list.
+What to check:
+
+- `browser` must say **ready**. If it says `NOT ready`, install Google Chrome and run `doctor` again.
+- `design` must say **ready**. If it says `NOT ready`, run the plugin install command again (it installs `impeccable`), then `doctor`.
+- `advice` may list optional items only. The GitHub CLI (`gh`) is optional but recommended (see [Requirements](#1-requirements)).
+
+### Step 2: restart VS Code
+
+Close and reopen VS Code so the Claude panel loads the plugin. In the Claude panel, type `/`: `factory:run` must appear in the list.
 
 ---
 
@@ -264,6 +318,8 @@ and delete the `.factory` folder if you like.
 
 ## 10. Update and uninstall
 
+If you installed with option B, replace `claude` in the commands below with the full `claude.exe` path from [option B](#2-installation-one-time-per-computer), or use the `doskey` shortcut.
+
 Update to the latest version of the plugin:
 
 ```
@@ -287,7 +343,7 @@ claude plugin marketplace remove harness
 
 | Problem | Solution |
 | --- | --- |
-| `'claude' is not recognized` | See [Installation, step 1](#step-1-get-the-claude-command-in-a-terminal) |
+| `'claude' is not recognized` | Use [Installation option A or B](#2-installation-one-time-per-computer) (option B calls the `claude.exe` inside the VS Code extension by its full path) |
 | `/factory:run` does not appear in the `/` menu | Restart VS Code; check `claude plugin list` shows `factory@harness` enabled |
 | Claude says it cannot start the pipeline / "only you can start it" | Type `/factory:run` yourself and paste the requirement as one line (long pastes become attachments) |
 | "Working tree has uncommitted changes" | Commit or stash your changes, then start again |
